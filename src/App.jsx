@@ -7,7 +7,24 @@ import { useState } from "react"
 function App() {
 
     const [guitars, setGuitars] = useState(db)
+    const [cart, setCart] = useState([])
 
+    const  addGuitar = (guitar) => {
+      console.log('Recibe guitar', guitar.nombre)
+      const idExist = cart.findIndex(g => g.id === guitar.id)
+      if (idExist === -1){
+        const newCard = [...cart]
+        newCard.push({
+          ...guitar,
+          cantidad: 1
+        })
+        setCart(newCard)
+      } else {
+        const newCard = [...cart]
+        newCard[idExist].cantidad++
+        setCart(newCard)
+      }
+    } 
 
   return (
     <>
@@ -22,6 +39,7 @@ function App() {
                 guitars.map(guitar => <Guitar 
                                         key={ guitar.id }
                                         guitar={ guitar }
+                                        addGuitar={ addGuitar }
                                         />)
             }
         </div>
